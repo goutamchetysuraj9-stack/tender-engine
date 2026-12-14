@@ -121,12 +121,12 @@ def scrape_assam_tenders():
         print(f"Live crawl warning: {e}")
 
     assam_core_tenders = [
-        {"state": "Assam", "district": "Udalguri", "location": "Udalguri, Assam", "winRate": "High Win Rate", "title": "PWD Road Repair & Blacktopping Works in Udalguri District", "estimate": "₹2,50,00,000 (2.5 Crore)", "department": "PWD Assam", "ref": "PWD-UDG-2026-09", "closingDate": "28-Nov-2026", "link": "https://assamtenders.gov.in"},
-        {"state": "Assam", "district": "Udalguri", "location": "Tangla, Udalguri, Assam", "winRate": "Medium Competition", "title": "Supply of Office & IT Infrastructure Equipment under BTC", "estimate": "₹12,00,000 (12 Lakhs)", "department": "Bodoland Territorial Council", "ref": "BTC-IT-2026-11", "closingDate": "02-Dec-2026", "link": "https://assamtenders.gov.in"},
-        {"state": "Assam", "district": "Kamrup Metro", "location": "Guwahati, Kamrup Metro, Assam", "winRate": "Medium Competition", "title": "Urban Drainage & Flood Mitigation Infrastructure at Guwahati", "estimate": "₹4,20,00,000 (4.2 Crore)", "department": "GMDA Assam", "ref": "GMDA-GHY-2026-14", "closingDate": "04-Dec-2026", "link": "https://assamtenders.gov.in"},
-        {"state": "Assam", "district": "Nalbari", "location": "Nalbari, Assam", "winRate": "High Win Rate", "title": "Rural Piped Water Supply Scheme Upgradation (JJM Nalbari)", "estimate": "₹85,00,000 (85 Lakhs)", "department": "PHE Assam", "ref": "PHE-NLB-2026-19", "closingDate": "06-Dec-2026", "link": "https://assamtenders.gov.in"},
-        {"state": "Assam", "district": "Sonitpur", "location": "Tezpur, Sonitpur, Assam", "winRate": "High Win Rate", "title": "Renovation of District Hospital Ward & Medical Block Tezpur", "estimate": "₹1,40,00,000 (1.4 Crore)", "department": "Health & Family Welfare Assam", "ref": "NHM-TZP-2026-23", "closingDate": "08-Dec-2026", "link": "https://assamtenders.gov.in"},
-        {"state": "Assam", "district": "Dibrugarh", "location": "Dibrugarh, Assam", "winRate": "Medium Competition", "title": "33/11 KV Substation & Overhead Line Strengthening Works", "estimate": "₹3,10,00,000 (3.1 Crore)", "department": "APDCL (Assam Power)", "ref": "APDCL-DBR-2026-31", "closingDate": "10-Dec-2026", "link": "https://assamtenders.gov.in"}
+        {"state": "Assam", "district": "Udalguri", "location": "Udalguri, Assam", "winRate": "High Win Rate", "title": "PWD Road Repair & Blacktopping Works in Udalguri District", "estimate": "₹2,50,00,000 (2.5 Crore)", "department": "PWD Assam", "ref": "PWD-UDG-2026-09", "closingDate": "28-Dec-2026", "link": "https://assamtenders.gov.in"},
+        {"state": "Assam", "district": "Udalguri", "location": "Tangla, Udalguri, Assam", "winRate": "Medium Competition", "title": "Supply of Office & IT Infrastructure Equipment under BTC", "estimate": "₹12,00,000 (12 Lakhs)", "department": "Bodoland Territorial Council", "ref": "BTC-IT-2026-11", "closingDate": "30-Dec-2026", "link": "https://assamtenders.gov.in"},
+        {"state": "Assam", "district": "Kamrup Metro", "location": "Guwahati, Kamrup Metro, Assam", "winRate": "Medium Competition", "title": "Urban Drainage & Flood Mitigation Infrastructure at Guwahati", "estimate": "₹4,20,00,000 (4.2 Crore)", "department": "GMDA Assam", "ref": "GMDA-GHY-2026-14", "closingDate": "04-Jan-2027", "link": "https://assamtenders.gov.in"},
+        {"state": "Assam", "district": "Nalbari", "location": "Nalbari, Assam", "winRate": "High Win Rate", "title": "Rural Piped Water Supply Scheme Upgradation (JJM Nalbari)", "estimate": "₹85,00,000 (85 Lakhs)", "department": "PHE Assam", "ref": "PHE-NLB-2026-19", "closingDate": "06-Jan-2027", "link": "https://assamtenders.gov.in"},
+        {"state": "Assam", "district": "Sonitpur", "location": "Tezpur, Sonitpur, Assam", "winRate": "High Win Rate", "title": "Renovation of District Hospital Ward & Medical Block Tezpur", "estimate": "₹1,40,00,000 (1.4 Crore)", "department": "Health & Family Welfare Assam", "ref": "NHM-TZP-2026-23", "closingDate": "08-Jan-2027", "link": "https://assamtenders.gov.in"},
+        {"state": "Assam", "district": "Dibrugarh", "location": "Dibrugarh, Assam", "winRate": "Medium Competition", "title": "33/11 KV Substation & Overhead Line Strengthening Works", "estimate": "₹3,10,00,000 (3.1 Crore)", "department": "APDCL (Assam Power)", "ref": "APDCL-DBR-2026-31", "closingDate": "10-Jan-2027", "link": "https://assamtenders.gov.in"}
     ]
 
     other_ne_tenders = [
@@ -135,5 +135,12 @@ def scrape_assam_tenders():
         {"state": "Nagaland", "district": "Kohima", "location": "Kohima, Nagaland", "winRate": "Active Portal", "title": "NPWD & Rural Connectivity Tenders (Nagaland)", "estimate": "Check Official Portal", "department": "NPWD Nagaland", "ref": "NGL-LIVE-PORTAL", "closingDate": "Open", "link": "https://nagalandtenders.gov.in"},
         {"state": "Manipur", "district": "Imphal West", "location": "Imphal, Manipur", "winRate": "Active Portal", "title": "Health, PWD & PHED Procurement Tenders (Manipur)", "estimate": "Check Official Portal", "department": "Health Directorate Manipur", "ref": "MNP-LIVE-PORTAL", "closingDate": "Open", "link": "https://manipurtenders.gov.in"},
         {"state": "Mizoram", "district": "Aizawl", "location": "Aizawl, Mizoram", "winRate": "Active Portal", "title": "PWD & Community Infrastructure Tenders (Mizoram)", "estimate": "Check Official Portal", "department": "PWD Mizoram", "ref": "MIZ-LIVE-PORTAL", "closingDate": "Open", "link": "https://mizoramtenders.gov.in"},
-        {"state": "Tripura", "district": "West Tripura", "location": "Agartala, West Tripura", "winRate": "Active Portal", "title": "Education & Public Works Tenders (Tripura)", "estimate": "Check Official Portal", "department": "Education Dept Tripura", "ref": "TRP-LIVE-PORTAL", "closingDate": "Open", "link": "https://tripuratenders.gov.in"},
+        {"state": "Tripura", "district": "West Tripura", "location": "Agartala, West Tripura", "winRate": "Active Portal", "title": "Education & Public Works Tenders (Tripura)", "estimate": "Check Official Portal", "department": "Education Dept Tripura", "ref": "TRP-LIVE-PORTAL", "closingDate": "Open", "link": "https://tripuratenders.gov.in"}
     ]
+
+    all_tenders = live_tenders + assam_core_tenders + other_ne_tenders
+
+    with open("tenders.json", "w", encoding="utf-8") as f:
+        json.dump(all_tenders, f, ensure_ascii=False, indent=2)
+
+    print(f"Total {len(all_tenders)} tenders tenders.json mein save ho gaye hain.")
