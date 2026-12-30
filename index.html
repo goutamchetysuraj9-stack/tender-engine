@@ -12,7 +12,10 @@
             --gold: #FFD700;
             --text-light: #ffffff;
             --muted: #799485;
+            --text-muted: #799485;
+            --accent-gold: #FFD700;
         }
+        * { box-sizing: border-box; }
         body {
             background-color: var(--bg-dark);
             color: var(--text-light);
@@ -20,10 +23,7 @@
             margin: 0;
             padding: 20px;
         }
-        .dashboard {
-            max-width: 900px;
-            margin: 0 auto;
-        }
+        .dashboard { max-width: 900px; margin: 0 auto; }
         .main-title {
             color: var(--emerald);
             font-size: 1.8rem;
@@ -31,40 +31,56 @@
             letter-spacing: 1px;
             font-weight: bold;
         }
-        .subtitle {
-            color: var(--muted);
-            font-size: 0.95rem;
-            margin-top: 0;
-            margin-bottom: 25px;
+        .subtitle { color: var(--muted); font-size: 0.95rem; margin: 0 0 25px 0; }
+        .live-note {
+            color: var(--emerald);
+            font-weight: bold;
+            margin-bottom: 20px;
         }
-        .tender-grid {
+        .filters {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 15px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
         }
+        .filters label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+        .filters select {
+            width: 100%;
+            padding: 10px;
+            background: var(--card-bg);
+            color: var(--text-light);
+            border: 1px solid #142c20;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        #live-tenders-container { display: grid; gap: 15px; }
         .tender-card {
             background-color: var(--card-bg);
             border: 1px solid #142c20;
             border-radius: 6px;
             padding: 15px;
         }
-        .loc-tag {
-            color: var(--emerald);
-            font-weight: bold;
-            font-size: 1.1rem;
-            margin-bottom: 6px;
-        }
-        .info-row {
+        .tender-meta {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
             font-size: 0.9rem;
-            margin: 4px 0;
-            color: #d0e0d8;
         }
-        .action-link {
+        .district-badge { color: var(--emerald); font-weight: bold; }
+        .win-probability { color: var(--gold); }
+        .tender-card h3 { margin: 6px 0; font-size: 1.05rem; }
+        .tender-value { color: #d0e0d8; font-weight: bold; margin-bottom: 6px; }
+        .tender-card a.bid-link {
             display: inline-block;
-            margin-top: 10px;
-            color: var(--emerald);
+            background-color: var(--emerald);
+            color: #000;
+            padding: 10px 16px;
+            border-radius: 5px;
             text-decoration: none;
             font-weight: bold;
+            margin-top: 12px;
         }
         .side-card {
             background-color: var(--card-bg);
@@ -82,20 +98,10 @@
             text-decoration: none;
             font-weight: bold;
             font-size: 0.95rem;
-            cursor: pointer;
         }
         .btn-sbi { background-color: var(--emerald); color: #000; }
         .btn-sidbi { border: 1px solid var(--gold); color: var(--gold); }
         .btn-pnb { background-color: #800000; color: #fff; }
-        .ad {
-            background-color: #0b1610;
-            border: 1px dashed #204030;
-            color: #407058;
-            padding: 15px;
-            text-align: center;
-            font-size: 0.8rem;
-            margin-top: 15px;
-        }
         .legal {
             font-size: 0.8rem;
             color: var(--muted);
@@ -111,50 +117,43 @@
 <div class="dashboard">
     <div class="main-title">⚡ TENDER ENGINE</div>
     <div class="subtitle">Automated Public Procurement & Contractor Logistics Dashboard</div>
-    
-    <p style="color: var(--emerald); font-weight: bold; margin-bottom: 20px;">⚡ Live Local Tenders | All States (North East / India) | All Districts | All Departments</p>
+    <p class="live-note">⚡ Live Local Tenders | North East India</p>
 
-    <div class="tender-grid">
-        <!-- ASSAM & UDALGURI TENDER -->
-        <div class="tender-card">
-            <div class="loc-tag">📍 Udalguri, Assam</div>
-            <div class="info-row">📊 <strong>Active Portal:</strong> APWD & BTC Local Infrastructure Tenders</div>
-            <div class="info-row">🏛️ <strong>Department:</strong> PWD Assam / BTC Bodoland Territorial Council | Ref: ASM-UDG-LIVE</div>
-            <div class="info-row">⏳ <strong>Closing:</strong> Open</div>
-            <a href="https://assamtenders.gov.in" target="_blank" class="action-link">View Official Tender →</a>
+    <div class="filters">
+        <div>
+            <label for="state-filter">State</label>
+            <select id="state-filter"></select>
         </div>
-
-        <!-- MEGHALAYA TENDER -->
-        <div class="tender-card">
-            <div class="loc-tag">📍 Shillong, East Khasi Hills</div>
-            <div class="info-row">📊 <strong>Active Portal:</strong> State Public Works & Water Supply Tenders (Meghalaya)</div>
-            <div class="info-row">🏛️ <strong>Department:</strong> PHE Meghalaya | Ref: MEG-LIVE-PORTAL</div>
-            <div class="info-row">⏳ <strong>Closing:</strong> Open</div>
-            <a href="https://meghalayatenders.gov.in" target="_blank" class="action-link">View Official Tender →</a>
+        <div>
+            <label for="district-filter">District</label>
+            <select id="district-filter"></select>
+        </div>
+        <div>
+            <label for="department-filter">Department</label>
+            <select id="department-filter"></select>
         </div>
     </div>
 
-    <!-- CONTRACTOR CAPITAL SECTION WITH ALL ACTIVE BANK LINKS -->
+    <div id="live-tenders-container">
+        <p style="color: var(--muted);">Tenders load ho rahe hain...</p>
+    </div>
+
     <div class="side-card">
         <h3 style="margin-top:0;color:var(--gold)">🔨 Contractor Capital</h3>
-        <p style="font-size:.9rem;color:var(--muted);margin:0 0 15px 0">Running short on EMD or Mobilization advance capital? Apply securely with verified official financial institutions.</p>
-        
-        <a href="https://corporate.sbi" target="_blank" rel="noopener noreferrer" class="loan-btn btn-sbi">Apply via SBI Contractor Credit →</a>
-        <a href="https://sidbi.in" target="_blank" rel="noopener noreferrer" class="loan-btn btn-sidbi">Apply via SIDBI MSME →</a>
-        <a href="https://pnbindia.in" target="_blank" rel="noopener noreferrer" class="loan-btn btn-pnb">Apply via Punjab National Bank (PNB) →</a>
-        
-        <div class="ad">[ GOOGLE ADSENSE DISPLAY SLOT ]</div>
+        <p style="font-size:.9rem;color:var(--muted);margin:0 0 15px 0">
+            Running short on EMD or mobilization advance capital? Official bank websites par jaayein.
+        </p>
+        <a href="https://sbi.co.in" target="_blank" rel="noopener noreferrer" class="loan-btn btn-sbi">Official SBI Website →</a>
+        <a href="https://sidbi.in" target="_blank" rel="noopener noreferrer" class="loan-btn btn-sidbi">Official SIDBI Website →</a>
+        <a href="https://pnbindia.in" target="_blank" rel="noopener noreferrer" class="loan-btn btn-pnb">Official PNB Website →</a>
     </div>
 
-    <!-- LEGAL DISCLAIMER -->
     <div class="legal">
         <strong style="color: var(--gold);">⚠️ Legal Protection Clause</strong><br>
         Disclaimer: This platform is an automated open-data aggregator that displays public information from official government portals. We are not a financial institution, bank, or loan advisor. Please verify all details on the official portal before bidding.
     </div>
 </div>
 
-<script>
-    console.log("Tender Engine Clean Core Active.");
-</script>
+<script src="script.js"></script>
 </body>
 </html>
